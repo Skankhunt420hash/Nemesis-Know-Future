@@ -1,0 +1,10 @@
+{
+  "name": "one-decision-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static MVP for dual-timeline decision scenario simulation",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check app.js && node --check server.js"
+  }
+}

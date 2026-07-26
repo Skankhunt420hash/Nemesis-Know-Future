@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ONE DECISION</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">Scenario Simulator · not prediction</p>
+          <h1>ONE DECISION</h1>
+          <p class="lede">Zwei Zukunftslinien für eine große Entscheidung. Klar, visuell, teilbar.</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">7 Tage</span>
+          <span class="pill">3 Monate</span>
+          <span class="pill">1 Jahr</span>
+          <span class="pill">5 Jahre</span>
+        </div>
+      </section>
+
+      <section class="card input-card">
+        <label for="decision">Deine Entscheidung</label>
+        <textarea id="decision" rows="3" placeholder="Soll ich meine Freundin verlassen? Soll ich kündigen? Soll ich auswandern?"></textarea>
+
+        <label for="context">Kontext optional</label>
+        <textarea id="context" rows="2" placeholder="Was macht die Lage kompliziert? Was steht auf dem Spiel?"></textarea>
+
+        <div class="actions">
+          <button id="simulate">Simulation starten</button>
+          <button id="copy">Screenshot-Text kopieren</button>
+        </div>
+      </section>
+
+      <section class="notice card">
+        <strong>Wichtig:</strong> Das ist ein Szenario-Simulator, keine Vorhersage. Er zeigt mögliche Folgen, nicht die Wahrheit.
+      </section>
+
+      <section class="share-card card" id="shareCard">
+        <p class="eyebrow">Share / Screenshot Hook</p>
+        <h2 id="shareHeadline">„ChatGPT zeigte mir meine Zukunft nach dieser Entscheidung.“</h2>
+        <p id="shareBody">Starte die Simulation, um eine teilbare Hook mit deiner Entscheidung zu erzeugen.</p>
+      </section>
+
+      <section class="timeline-grid" id="output"></section>
+    </main>
+
+    <template id="scenario-template">
+      <article class="scenario card">
+        <header>
+          <p class="scenario-label"></p>
+          <h2 class="scenario-title"></h2>
+          <p class="scenario-summary"></p>
+        </header>
+        <div class="meter-grid"></div>
+        <div class="steps"></div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
