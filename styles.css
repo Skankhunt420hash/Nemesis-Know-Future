@@ -88,6 +88,27 @@ textarea {
 }
 textarea:focus { outline: 2px solid rgba(124,108,255,.35); }
 .actions { display:flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.status-pill, .provider-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  color: #dfe4ff;
+  font-size: 14px;
+}
+.status-pill[data-tone="success"] { border-color: rgba(87,227,159,.35); color: #9bf2c3; }
+.status-pill[data-tone="warning"] { border-color: rgba(255,204,102,.35); color: #ffd98b; }
+.status-pill[data-tone="loading"] { border-color: rgba(124,108,255,.4); color: #cfc3ff; }
 button {
   border: 0;
   border-radius: 14px;
@@ -160,4 +181,5 @@ button:hover, .chip:hover { filter: brightness(1.08); }
   .app { padding: 14px; }
   .input-card, .notice, .scenario, .share-card, .hero { padding: 18px; }
   .actions button { width: 100%; }
+  .status-row > * { width: 100%; }
 }
