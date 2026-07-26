@@ -1,8 +1,8 @@
 {
-  "name": "one-decision-simulator",
-  "version": "0.1.0",
+  "name": "nemesis-know-future",
+  "version": "0.2.0",
   "private": true,
-  "description": "Static MVP for dual-timeline decision scenario simulation",
+  "description": "Static MVP for a dual-timeline decision scenario simulator",
   "scripts": {
     "start": "node server.js",
     "check": "node --check app.js && node --check server.js"

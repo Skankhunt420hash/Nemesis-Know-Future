@@ -55,6 +55,25 @@ h1 { margin: 6px 0 8px; font-size: clamp(40px, 6vw, 72px); line-height: .92; }
 }
 
 .input-card, .notice, .scenario, .share-card { padding: 22px; margin-bottom: 18px; }
+.prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.prompt-label {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.prompt-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 label { display:block; margin: 12px 0 8px; color: var(--muted); }
 textarea {
   width: 100%;
@@ -78,8 +97,15 @@ button {
   font-weight: 700;
   cursor: pointer;
 }
+.chip {
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
 button.secondary { background: rgba(255,255,255,.06); border: 1px solid var(--line); }
-button:hover { filter: brightness(1.08); }
+button:hover, .chip:hover { filter: brightness(1.08); }
 .notice { color: #d8defc; }
 .share-card {
   background: linear-gradient(135deg, rgba(124,108,255,.18), rgba(79,209,255,.12));
@@ -87,6 +113,15 @@ button:hover { filter: brightness(1.08); }
 }
 .share-card h2 { margin: 8px 0 10px; font-size: clamp(24px, 3vw, 40px); }
 .share-card p { margin: 0; color: #dbe2ff; }
+.share-note { margin-top: 12px !important; color: var(--muted) !important; font-size: 14px; }
+.microcopy {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+}
 .timeline-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .scenario-title { margin: 8px 0; font-size: 32px; }
 .scenario-summary { color: #d7dcf7; margin-bottom: 18px; }
@@ -119,4 +154,10 @@ button:hover { filter: brightness(1.08); }
 @media (max-width: 900px) {
   .hero, .timeline-grid { grid-template-columns: 1fr; display: grid; }
   .meter-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .app { padding: 14px; }
+  .input-card, .notice, .scenario, .share-card, .hero { padding: 18px; }
+  .actions button { width: 100%; }
 }

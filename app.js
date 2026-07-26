@@ -8,6 +8,7 @@ const shareHeadlineEl = document.getElementById('shareHeadline');
 const shareBodyEl = document.getElementById('shareBody');
 
 const defaultDecision = 'Soll ich diese Entscheidung wirklich treffen?';
+const quickPromptButtons = Array.from(document.querySelectorAll('[data-prompt]'));
 decisionEl.value = defaultDecision;
 
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
@@ -28,14 +29,29 @@ function buildBullets(kind, decision) {
   };
 }
 
+function classifyDecision(decision) {
+  const text = decision.toLowerCase();
+  if (/künd|job|arbeit|chef|firma|selbstst/.test(text)) return 'career';
+  if (/freund|freundin|beziehung|trennung|ehe|partner/.test(text)) return 'relationship';
+  if (/auswand|umzieh|stadt|land|wegziehen/.test(text)) return 'move';
+  if (/ausbildung|studium|uni|schule|kurs|lernen/.test(text)) return 'education';
+  return 'general';
+}
+
 function buildScenario(decision, context, kind) {
   const seed = hashScore(`${kind}|${decision}|${context}`);
+  const category = classifyDecision(decision);
   const tone = kind === 'A' ? 'Wenn du es tust' : 'Wenn du es lässt';
   const opposite = kind === 'A' ? 'mutig, aber teuer' : 'sicherer, aber zäh';
   const title = kind === 'A' ? 'Timeline A' : 'Timeline B';
-  const summary = kind === 'A'
-    ? `Mehr Klarheit, mehr Reibung, schneller Bruch mit dem Alten.`
-    : `Mehr Stabilität, mehr Zweifel, langsamer Verlust von Momentum.`;
+  const summaryByCategory = {
+    career: kind === 'A' ? 'Mehr Autonomie, mehr kurzfristiger Druck, dafür schnellerer Kurswechsel.' : 'Mehr finanzielle Ruhe, aber wachsende innere Reibung im Arbeitsalltag.',
+    relationship: kind === 'A' ? 'Mehr Ehrlichkeit, mehr emotionale Wucht, dafür weniger Selbstbetrug.' : 'Mehr äußerer Frieden, aber mehr schleichende Spannung im Inneren.',
+    move: kind === 'A' ? 'Mehr Aufbruch, mehr Unsicherheit, dafür größere neue Optionen.' : 'Mehr Vertrautheit, aber steigende Frage, ob du dich klein hältst.',
+    education: kind === 'A' ? 'Mehr Lernchance, mehr Aufwand, dafür ein klarerer Wachstumspfad.' : 'Mehr Komfort, aber das Gefühl, eine Tür bewusst zuzulassen.',
+    general: kind === 'A' ? 'Mehr Klarheit, mehr Reibung, schneller Bruch mit dem Alten.' : 'Mehr Stabilität, mehr Zweifel, langsamer Verlust von Momentum.'
+  };
+  const summary = summaryByCategory[category];
 
   const score = {
     geld: clamp(55 + (seed % 18) * (kind === 'A' ? 1 : -1), 0, 100),
@@ -90,7 +106,7 @@ function buildScenario(decision, context, kind) {
     },
   ];
 
-  return { title, tone, opposite, summary, score, steps };
+  return { title, tone, opposite, summary, score, steps, category };
 }
 
 function meterLabel(key) {
@@ -141,6 +157,13 @@ function render() {
 }
 
 simulateBtn.addEventListener('click', render);
+quickPromptButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    decisionEl.value = button.dataset.prompt || defaultDecision;
+    decisionEl.focus();
+    render();
+  });
+});
 copyBtn.addEventListener('click', async () => {
   const text = copyBtn.dataset.clipboard || '';
   if (!text) return;
